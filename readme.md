@@ -2,7 +2,7 @@
 
 An end-to-end, lightweight PyTorch implementation of a **Dual-Branch Time-Frequency Convolutional Neural Network (Dual TF-CNN)** for multi-class Unmanned Aerial Vehicle (UAV) propeller fault diagnosis directly from raw multivariate IMU and motor actuation telemetry—without manual feature engineering.
 
-The architecture is evaluated under a strict **zero-leakage, flight-trial-level Nested 5×5 Stratified Cross-Validation** protocol (25 independent training runs per benchmark) across two public quadrotor datasets: **DronePropA**(https://data.mendeley.com/datasets/ftdyxrr3c5/1) (Quanser QDrone 2) and **PADRE**(https://github.com/AeroLabPUT/UAV_measurement_data) (Parrot Bebop 2).
+The architecture is evaluated under a strict **zero-leakage, flight-trial-level Nested 5×5 Stratified Cross-Validation** protocol (25 independent training runs per benchmark) across two public quadrotor datasets: **DronePropA** (https://data.mendeley.com/datasets/ftdyxrr3c5/1) (Quanser QDrone 2) and **PADRE** (https://github.com/AeroLabPUT/UAV_measurement_data) (Parrot Bebop 2).
 
 ---
 
