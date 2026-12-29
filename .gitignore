@@ -1,0 +1,54 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments / Conda
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Jupyter / Colab / Kaggle notebook artifacts
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+wandb/
+runs/
+lightning_logs/
+mlruns/
+
+# Raw datasets, archives, and large telemetry files
+*.mat
+*.csv
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.7z
+data/
+datasets/
+raw/
+Range_data/
+QDrone_data/
+
+# Model checkpoints & exported weights
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.keras
+*.pb
+*.safetensors
+
+# Logs & OS / editor junk
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
