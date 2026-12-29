@@ -70,7 +70,7 @@ Input (C × T) ───┤                                                     
 | **Optimizer & LR Schedule** | `AdamW` ($\eta = 10^{-3}$, weight decay $\lambda = 10^{-3}$) with `CosineAnnealingLR` ($T_{\max} = 50$, $\eta_{\min} = 10^{-5}$) |
 | **Loss & Training Stability** | `CrossEntropyLoss(label_smoothing=0.05)`, gradient norm clipping (`max_norm=1.0`), mixed-precision (`torch.amp.GradScaler`) |
 | **Batch Size / Epochs** | Batch size `256`, `50` epochs per inner fold (best checkpoint selected by minimum validation loss) |
-| **Trainable Parameters** | **146,564** (DronePropA, $C=13, K=4$) · **141,507** (PADRE Bebop 2, $C=6, K=3$) |
+| **Trainable Parameters** | **146,564** (DronePropA, $C(Channels)=13, K(Classes)=4$) · **141,507** (PADRE Bebop 2, $C=6, K=3$) |
 
 ---
 
@@ -250,16 +250,8 @@ Python **3.9+** and a CUDA-capable GPU are recommended (all experiments were exe
    cd <your-repo-name>
    ```
 
-2. **Create and activate a virtual environment:**
-   ```bash
-   python -m venv .venv
-   # Windows
-   .venv\Scripts\activate
-   # Linux / macOS
-   source .venv/bin/activate
-   ```
 
-3. **Install PyTorch** matching your CUDA version from [pytorch.org](https://pytorch.org/get-started/locally/), then install the remaining dependencies:
+2. **Install PyTorch** matching your CUDA version from [pytorch.org](https://pytorch.org/get-started/locally/), then install the remaining dependencies:
    ```bash
    pip install -r requirements.txt
    ```
@@ -285,7 +277,7 @@ Raw datasets are not distributed in this repository. Download them directly from
 
 1. **DronePropA (Quanser QDrone 2):**
    * Download the 130 `.mat` flight trajectory files containing the `QDrone_data` matrix (filenames prefixed with `F0`–`F3`).
-   * The DronePropA notebooks were originally run on **Google Colab** using Google Drive mount + unzip:
+   * The **Google Colab** version using Google Drive mount + unzip:
      ```python
      from google.colab import drive
      drive.mount('/content/drive')
@@ -296,9 +288,9 @@ Raw datasets are not distributed in this repository. Download them directly from
 
 2. **PADRE Parrot Bebop 2 (`Range_data`):**
    * Download the 20 flight `.csv` files from the PADRE Bebop 2 `Range_data` folder (filenames ending with the 4-digit arm fault code, e.g., `..._0000.csv` through `..._1122.csv`).
-   * The Bebop 2 notebooks were originally run on **Kaggle**:
+   * The **Kaggle** version:
      ```python
-     drone_dir = r"/kaggle/input/datasets/vyomkeshprakash/range-data"
+     drone_dir = r"/kaggle/input/datasets/your_name/range-data"
      ```
    * **For local or Colab runs:** Update `drone_dir` to the path of your local or mounted `Range_data` folder.
 
