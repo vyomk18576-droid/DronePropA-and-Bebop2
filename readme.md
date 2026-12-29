@@ -63,7 +63,7 @@ Input (C × T) ───┤                                                     
 | **Time Branch (`TimeBranch`)** | 3-stage `CausalConv1d`: $C \to 32 \to 64 \to 128$; kernels $(7, 5, 3)$; dilations $(1, 2, 4)$; left causal padding $(k-1)d = (6, 8, 8)$ |
 | **Frequency Branch (`FrequencyBranch`)** | 3-stage symmetric `Conv1d`: $C \to 32 \to 64 \to 128$; kernels $(7, 5, 3)$; paddings $(3, 2, 1)$ |
 | **Normalization & Activation** | Channel-wise Layer Normalization (`ChannelLayerNorm`, $\varepsilon = 10^{-5}$) + `ReLU` (preserves causality and avoids cross-flight batch statistics) |
-| **Branch Regularization** | Spatial dropout `Dropout1d(0.2)` after Block 1 `ReLU` (before `MaxPool1d(2)`) in both branches |
+| **Branch Regularization** | Channel-wise dropout `Dropout1d(0.2)` after Block 1 `ReLU` (before `MaxPool1d(2)`) in both branches |
 | **Residual Shortcut (Both Branches)** | `MaxPool1d(kernel_size=4, stride=4)` followed by `Conv1d(C → 128, kernel_size=1)` added to Block 3's CLN output prior to the final `ReLU` |
 | **Downsampling & Global Pooling** | `MaxPool1d(2)` after Blocks 1 and 2; Dual Global Pooling (`GlobalAvgPool1d` $\Vert$ `GlobalMaxPool1d`) after Block 3 yielding 256-D per branch |
 | **Fusion & Classifier MLP** | Concatenation $[h_t \,\Vert\, h_f] \in \mathbb{R}^{512} \to \mathrm{Linear}(512, 128) \to \mathrm{ReLU} \to \mathrm{Dropout}(0.3) \to \mathrm{Linear}(128, K)$ |
